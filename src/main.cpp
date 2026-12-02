@@ -1,7 +1,7 @@
 #include <iostream>
 
 #include <fstream>
-#include <sstream>
+#include <spanstream>
 
 #include "lib.hpp"
 
@@ -9,17 +9,20 @@ int main(int argc, char** argv)
 {
     std::ios::sync_with_stdio(false);
 
-    std::ifstream file{argv[1]};
-    std::stringstream inputStream;
+    std::ifstream file{argv[1], std::ios::binary | std::ios::ate};
 
-    if(file)
+    if(!file)
     {
-        inputStream << file.rdbuf();
-        file.close();
+        return 1;
     }
 
-    std::cout << partOne(std::istringstream{inputStream.str()}) << '\n';
-    std::cout << partTwo(std::istringstream{inputStream.str()}) << '\n';
+    std::string buffer(static_cast<std::size_t>(file.tellg()), '\0');
+
+    file.seekg(0);
+    file.read(buffer.data(), static_cast<std::streamsize>(buffer.size()));
+
+    std::cout << partOne(std::ispanstream{std::span{buffer}}) << '\n';
+    std::cout << partTwo(std::ispanstream{std::span{buffer}}) << '\n';
 
     return 0;
 }

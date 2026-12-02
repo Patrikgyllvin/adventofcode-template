@@ -2,22 +2,22 @@
 
 #include "lib.hpp"
 
-auto parse(std::istringstream& input)
+auto parse(std::ispanstream& input)
 {
-    return getNumbers<int>(input.str(), ",");
+  return getNumbers<int>(std::string_view{input.span()}, ",");
 }
 
-unsigned long long partOne(std::istringstream&& input)
+unsigned long long partOne(std::ispanstream&& input)
 {
-    parse(input);
+  parse(input);
 
-    return 0;
+  return 0;
 }
 
-unsigned long long partTwo(std::istringstream&& input)
+unsigned long long partTwo(std::ispanstream&& input)
 {
-    parse(input);
+  parse(input);
 
-    return 0;
+  return 0;
 }
 

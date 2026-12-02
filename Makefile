@@ -6,14 +6,18 @@ OBJDIR = $(RTDIR)/obj
 
 CXX = g++
 
-CXXFLAGS = -Wno-sign-compare --std=c++20 -Wall -O3 -gdwarf -I$(INCDIR)
+CXXFLAGS = -Wno-sign-compare --std=c++23 -Wall -O3 -gdwarf -I$(INCDIR)
 LDFLAGS =
 
 SOURCES := $(wildcard $(SRCDIR)/*.cpp) $(wildcard $(SRCDIR)/**/*.cpp)
 INCLUDES := $(wildcard $(INCDIR)/**/*.h) $(wildcard $(INCDIR)/**/*.hpp) 
 OBJECTS := $(SOURCES:$(SRCDIR)/%.cpp=$(OBJDIR)/%.o)
 
-.PHONY: all $(BINDIR)/% clean
+DAY := $(shell date '+%-d')
+
+.PHONY: today all $(BINDIR)/% clean
+
+today: $(BINDIR)/$(DAY)/$(DAY)
 
 all: $(OBJECTS)
 
